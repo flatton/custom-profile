@@ -1,0 +1,49 @@
+name: Update blog cards
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Extract blog URLs from profile README
+        env:
+          PROFILE_README_URL: https://raw.githubusercontent.com/flatton/flatton/main/README.md
+        run: |
+          python scripts/extract_blog_urls.py \
+            --readme "$PROFILE_README_URL" \
+            --output data/blog_urls.txt
+
+      - name: Generate blog cards
+        run: |
+          python scripts/generate_blog_cards.py \
+            --input data/blog_urls.txt \
+            --output generated/blog_cards.md \
+            --images-dir generated/blog_images \
+            --raw-base https://raw.githubusercontent.com/${{ github.repository }}/main/generated/blog_images \
+            --columns 2
+
+      - name: Commit updates
+        run: |
+          if git diff --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/blog_urls.txt generated/blog_cards.md generated/blog_images
+          git commit -m "Update blog cards"
+          git push

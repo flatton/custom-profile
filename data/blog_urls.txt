@@ -1,0 +1,10 @@
+https://gihyo.jp/magazine/SD/archive/2026/202601
+https://tech-blog.abeja.asia/entry/advent-2025-day17
+https://tech-blog.abeja.asia/entry/longcontext-llm-massive-values-202509
+https://tech-blog.abeja.asia/entry/longcontext-llm-pose-202509
+https://tech-blog.abeja.asia/entry/vlm-ocr-202507
+https://tech-blog.abeja.asia/entry/nlp2025-keyphase-extration-202504
+https://www.anlp.jp/proceedings/annual_meeting/2025/pdf_dir/Q10-24.pdf
+https://tech-blog.abeja.asia/entry/advent-2024-day11
+https://tech-blog.abeja.asia/entry/timeseries-neural-cde-202407
+https://www.anlp.jp/proceedings/annual_meeting/2024/pdf_dir/P2-10.pdf
